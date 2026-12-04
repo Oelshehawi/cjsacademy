@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { trackEvent } from "../lib/analytics";
 import { BOOKING_URLS } from "../lib/booking";
+import { sendBookingClick } from "../lib/ledgeBooking";
+import { OTHER_BOOKING } from "../lib/ledgeOffers";
 
 const coachBio = {
     name: "Christine Wong",
@@ -39,6 +41,7 @@ export default function ChristinePage() {
 
     const openBooking = () => {
         trackEvent({ name: "booking_click", params: { coach: "christine", source: "coach_page" } });
+        sendBookingClick(OTHER_BOOKING);
         window.open(BOOKING_URLS.christine, "_blank");
     };
 

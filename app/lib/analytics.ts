@@ -2,13 +2,25 @@
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 type Coach = 'josh' | 'christine';
+type Funnel = 'swing_quiz';
 
-// Event names are what GA4 shows. Mark booking_click as a key event in GA4
-// (Admin → Events) so it counts as a conversion. Both coaches book on Google
-// Calendar in a new tab, so a finished booking can't be seen from the site.
+// Event names are what GA4 shows. Mark booking_click and signup as key events in GA4
+// (Admin → Events) so they count as conversions. Both coaches book on Google Calendar in a
+// new tab, so a finished booking can't be seen from the site.
+//
+// The funnel events (funnel_view → quiz_start → quiz_complete → signup → offer_view →
+// video_play → booking_click) use the same names on every site the agency runs.
 type AnalyticsEvent =
-  | { name: 'booking_click'; params: { coach: Coach; source: 'pricing' | 'coach_page'; package?: string } }
-  | { name: 'email_click'; params: { source: string } };
+  | { name: 'booking_click'; params: { coach: Coach; source: 'pricing' | 'coach_page' | 'quiz_offer'; package?: string } }
+  | { name: 'email_click'; params: { source: string } }
+  | { name: 'funnel_view'; params: { funnel: Funnel } }
+  | { name: 'quiz_start'; params: { funnel: Funnel } }
+  | { name: 'quiz_complete'; params: { funnel: Funnel } }
+  // An email was captured. `local` = Metro Vancouver; `consent` = ticked the email box.
+  | { name: 'signup'; params: { funnel: Funnel; local: boolean; consent: boolean } }
+  | { name: 'offer_view'; params: { funnel: Funnel; offer: 'first_lesson' | 'first_lesson_regular_price' | 'online_waitlist' } }
+  | { name: 'video_play'; params: { video: 'first_lesson' | 'drill' } }
+  | { name: 'waitlist_join'; params: { funnel: Funnel } };
 
 declare global {
   interface Window {
@@ -16,7 +28,29 @@ declare global {
   }
 }
 
-export function trackEvent({ name, params }: AnalyticsEvent) {
-  if (typeof window === 'undefined' || !window.gtag) return;
-  window.gtag('event', name, params);
+// gtag loads after the page becomes interactive, so an event fired on page load (funnel_view)
+// can arrive first. Those wait here, for up to 10 seconds, and are sent once gtag is ready.
+const waiting: AnalyticsEvent[] = [];
+let timer: ReturnType<typeof setInterval> | null = null;
+
+function flush(startedAt: number) {
+  if (window.gtag) for (const event of waiting.splice(0)) window.gtag('event', event.name, event.params);
+  if (timer && (!waiting.length || Date.now() - startedAt > 10_000)) {
+    clearInterval(timer);
+    timer = null;
+    waiting.length = 0;
+  }
+}
+
+export function trackEvent(event: AnalyticsEvent) {
+  if (typeof window === 'undefined' || !GA_ID) return;
+  if (window.gtag) {
+    window.gtag('event', event.name, event.params);
+    return;
+  }
+  waiting.push(event);
+  if (!timer) {
+    const startedAt = Date.now();
+    timer = setInterval(() => flush(startedAt), 250);
+  }
 }

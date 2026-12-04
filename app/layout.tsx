@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import GoogleAnalytics from './components/GoogleAnalytics';
+import LeadTouch from './components/LeadTouch';
 import { Navbar } from './components/Navbar/Navbar';
 import { HeroAnimationProvider } from './components/HeroAnimationContext';
 
@@ -54,6 +55,7 @@ export default function RootLayout({
     <html lang='en' className='scroll-smooth'>
       <body className={`${inter.className} antialiased`}>
         <GoogleAnalytics />
+        <LeadTouch />
         <HeroAnimationProvider>
           <Navbar />
           {children}

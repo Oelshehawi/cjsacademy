@@ -124,6 +124,9 @@ export function Navbar() {
     window.location.href = '/#pricing';
   };
 
+  // The quiz funnel and the unsubscribe page have no site navigation: one page, one action.
+  if (pathname.startsWith('/quiz') || pathname.startsWith('/unsubscribe')) return null;
+
   return (
     <>
       {/* Main Navbar - appears immediately on non-home pages, or on home when hero animation completes/scroll */}
