@@ -68,12 +68,13 @@ can be deployed and tested first. Set it to `true` to send bio traffic to the qu
 |---|---|
 | `QUIZ_LINK_SECRET` | Signs the result links. 32+ random characters. Changing it breaks links already sent. |
 | `RESEND_API_KEY` | Resend, full access (contacts and sending). Without it nothing is saved or sent. |
+| `RESEND_SEGMENT_ID` | The Resend segment (list) the quiz's contacts go into, apart from other sites' contacts in the same account. `scripts/resend-setup.mjs` creates it and prints the ID. Without it contacts are saved with no segment. |
 | `LEDGE_LEADS_KEY` | Ledge leads. Without it nothing is posted to Ledge. |
 | `LEDGE_LEADS_URL` | Optional: a different Ledge address (for a test Ledge). |
 
 **Scripts**
 
 ```bash
-node --env-file=.env scripts/resend-setup.mjs     # define the contact properties in Resend (once, and after adding one)
+node --env-file=.env scripts/resend-setup.mjs     # define the contact properties and the segment in Resend (once, and after adding a property)
 node --env-file=.env scripts/ledge-test-lead.mjs  # send a test lead and booking click to Ledge (204 = stored)
 ```

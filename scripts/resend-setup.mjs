@@ -1,5 +1,8 @@
-// One-off Resend setup: defines the contact properties the quiz saves (Resend refuses a
-// contact whose properties aren't defined first). Safe to run again: it only adds missing ones.
+// One-off Resend setup. Safe to run again: it only adds what is missing.
+// 1. Defines the contact properties the quiz saves (Resend refuses a contact whose properties
+//    aren't defined first).
+// 2. Makes sure the segment (list) for the quiz's contacts exists and prints its ID, to put in
+//    RESEND_SEGMENT_ID. The name comes from RESEND_SEGMENT_NAME (default "CJS Golf Academy").
 //
 //   node --env-file=.env scripts/resend-setup.mjs
 //
@@ -42,4 +45,24 @@ for (const propertyKey of CONTACT_PROPERTIES) {
   }
   await new Promise((resolve) => setTimeout(resolve, 250)); // stay well under the rate limit
 }
+
+const segmentName = process.env.RESEND_SEGMENT_NAME || 'CJS Golf Academy';
+const segments = await resend.segments.list({ limit: 100 });
+if (segments.error) {
+  console.error(`Could not list segments: ${segments.error.name} (${segments.error.message})`);
+  process.exit(1);
+}
+let segment = segments.data.data.find((item) => item.name === segmentName);
+if (segment) {
+  console.log(`ok       segment "${segmentName}"`);
+} else {
+  const created = await resend.segments.create({ name: segmentName });
+  if (created.error) {
+    console.error(`FAILED   segment "${segmentName}": ${created.error.name} (${created.error.message})`);
+    process.exit(1);
+  }
+  segment = created.data;
+  console.log(`created  segment "${segmentName}"`);
+}
+console.log(`\nRESEND_SEGMENT_ID=${segment.id}`);
 process.exit(failed ? 1 : 0);

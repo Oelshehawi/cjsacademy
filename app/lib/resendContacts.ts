@@ -6,6 +6,11 @@
 // - creating a contact whose email already exists overwrites it, INCLUDING `unsubscribed`,
 //   so an existing contact is always updated instead;
 // - updating `properties` changes the keys sent and keeps the rest.
+//
+// The Resend account also holds other sites' contacts (one list, one contact per email
+// address). A segment is a named group inside it: the quiz's contacts go into the segment in
+// RESEND_SEGMENT_ID, so they can be listed and emailed apart from the others. `unsubscribed`
+// is still one flag per address for the whole account.
 import { Resend } from 'resend';
 import type { ContactProperty } from './resendProperties';
 
@@ -60,6 +65,7 @@ export async function saveContact(input: {
   const resend = client();
   if (!resend) return;
   const { email, firstName, consent } = input;
+  const segmentId = process.env.RESEND_SEGMENT_ID;
   try {
     const lookup = input.lookup.state === 'unknown' ? await lookupContact(email, 5000) : input.lookup;
     const signal = () => AbortSignal.timeout(8000);
@@ -70,9 +76,14 @@ export async function saveContact(input: {
         { signal: signal() },
       );
       if (error) console.error(`Resend contact not updated: ${error.name}`);
+      // They may be in the account from another site: make sure they are in the quiz's segment.
+      if (segmentId) {
+        const added = await resend.contacts.segments.add({ email, segmentId }, { signal: signal() });
+        if (added.error) console.error(`Resend contact not added to the segment: ${added.error.name}`);
+      }
       return;
     }
-    const contact = { email, firstName, unsubscribed: !consent };
+    const contact = { email, firstName, unsubscribed: !consent, ...(segmentId ? { segments: [{ id: segmentId }] } : {}) };
     const properties = { ...input.firstSignup, ...input.properties };
     const { error } = await resend.contacts.create({ ...contact, properties }, { signal: signal() });
     if (!error) return;
