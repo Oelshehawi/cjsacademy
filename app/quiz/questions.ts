@@ -69,8 +69,8 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     id: 'practice',
-    label: 'Practises',
-    prompt: 'How often do you practise?',
+    label: 'Practices',
+    prompt: 'How often do you practice?',
     options: [
       { id: 'rarely', label: 'Rarely or never' },
       { id: 'monthly', label: 'Once or twice a month' },
