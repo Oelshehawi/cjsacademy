@@ -29,11 +29,11 @@ export const QUIZ_CONFIG = {
   email: {
     fromName: 'CJS Golf Academy',
     from: 'hello@cjsgolfacademy.ca',
-    replyTo: 'hello@cjsgolfacademy.ca',
+    replyTo: 'cjsgolfacademy@gmail.com',
     signature: 'Josh & Christine',
     // Required by Canada's anti-spam law in every email. While this is empty the result
     // email is NOT sent (the reason is logged).
-    mailingAddress: '' as string,
+    mailingAddress: 'CJS Golf Academy, c/o Savage Creek Golf Course, 7388 No. 6 Road, Richmond, BC V6W 1E1' as string,
   },
 
   businessName: 'CJS Golf Academy',
