@@ -101,7 +101,7 @@ export const FAULTS: Record<Fault, FaultContent> = {
     title: 'Your short game: distance control around the green',
     why: [
       'Most shots lost near the green come from distance, not direction: the chip that finishes 20 feet away, the first putt that leaves a tricky second.',
-      'Distance control is a skill of its own, and most golfers only practise line.',
+      'Distance control is a skill of its own, and most golfers only practice line.',
     ],
     drill: {
       name: 'The landing-spot ladder',
@@ -156,16 +156,16 @@ export const LEVEL_PLANS: Record<Level, { name: string; steps: string[] }> = {
     name: 'Finding the last few shots',
     steps: [
       'Use the drill above as a check at the start of each session.',
-      'Practise the way you play: one ball, a new target every shot, full routine.',
+      'Practice the way you play: one ball, a new target every shot, full routine.',
       'Track where your dropped shots come from over five rounds, and spend most of your practice there.',
     ],
   },
 };
 
-// One line that fits how often they said they practise.
+// One line that fits how often they said they practice.
 export const PRACTICE_NOTES: Record<string, string> = {
-  rarely: "You said you rarely practise. Even 20 focused minutes on this one drill before a round will do more than a large bucket hit without a plan.",
-  monthly: 'You practise once or twice a month, so make each session count: the drill first, then everything else.',
+  rarely: "You said you rarely practice. Even 20 focused minutes on this one drill before a round will do more than a large bucket hit without a plan.",
+  monthly: 'You practice once or twice a month, so make each session count: the drill first, then everything else.',
   weekly: 'A session a week is enough to change a habit, as long as the drill comes first every time.',
-  often: 'You practise often, so the risk is doing too many different things. Stay with this one drill for two weeks before adding another.',
+  often: 'You practice often, so the risk is doing too many different things. Stay with this one drill for two weeks before adding another.',
 };
