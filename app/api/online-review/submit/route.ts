@@ -111,11 +111,17 @@ export async function POST(request: Request) {
   const sameRequest = createHash('sha256').update(`${email}|${clips.map((clip) => clip.url).join('|')}`).digest('hex').slice(0, 40);
   const from = `${QUIZ_CONFIG.email.fromName} <${QUIZ_CONFIG.email.from}>`;
 
+  // Outside production (Vercel previews, local), the coaches' copy goes to
+  // ONLINE_REVIEW_COACH_INBOX when it is set, marked [TEST], so test runs don't reach them.
+  const production = process.env.VERCEL_ENV === 'production';
+  const coachInbox = (!production && process.env.ONLINE_REVIEW_COACH_INBOX?.trim()) || QUIZ_CONFIG.email.replyTo;
+  const forCoaches = coachEmail(review);
   const toCoaches = await sendEmail({
     from,
-    to: QUIZ_CONFIG.email.replyTo,
+    to: coachInbox,
     replyTo: email,
-    ...coachEmail(review),
+    ...forCoaches,
+    subject: production ? forCoaches.subject : `[TEST] ${forCoaches.subject}`,
     headers: {},
     tag: 'online_review_coach',
     idempotencyKey: `online-review-coach/${sameRequest}`,
