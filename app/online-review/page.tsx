@@ -146,8 +146,7 @@ export default function OnlineReviewPage() {
         </section>
 
         <footer className='mt-12 text-center text-xs leading-relaxed text-white/45'>
-          {QUIZ_CONFIG.businessName}
-          {QUIZ_CONFIG.email.mailingAddress ? `, ${QUIZ_CONFIG.email.mailingAddress}` : ''} ·{' '}
+          {QUIZ_CONFIG.businessName} ·{' '}
           <Link href='/privacy' className='underline underline-offset-2 hover:text-white/70'>
             Privacy
           </Link>

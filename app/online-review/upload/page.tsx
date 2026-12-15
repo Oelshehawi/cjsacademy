@@ -43,8 +43,7 @@ export default async function UploadPage({ searchParams }: { searchParams: Promi
         </header>
         <UploadForm prefill={prefill} square={square} />
         <footer className='mt-8 text-center text-xs leading-relaxed text-white/45'>
-          {QUIZ_CONFIG.businessName}
-          {QUIZ_CONFIG.email.mailingAddress ? `, ${QUIZ_CONFIG.email.mailingAddress}` : ''} ·{' '}
+          {QUIZ_CONFIG.businessName} ·{' '}
           <Link href='/privacy' target='_blank' className='underline underline-offset-2 hover:text-white/70'>
             Privacy
           </Link>

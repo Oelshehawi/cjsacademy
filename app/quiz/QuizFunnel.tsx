@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 import { QUIZ_CONFIG } from './config';
 import { QUESTIONS } from './questions';
@@ -91,6 +91,12 @@ export default function QuizFunnel() {
       if (last) trackEvent({ name: 'quiz_complete', params: { funnel: FUNNEL } });
       setProgress((p) => ({ ...p, step: last ? 'gate' : index + 1 }));
     }, 180);
+  };
+
+  // Back to a question already answered: Next moves on without choosing again.
+  const next = (index: number) => {
+    if (advancing.current) return;
+    setProgress((p) => ({ ...p, step: index === QUESTIONS.length - 1 ? 'gate' : index + 1 }));
   };
 
   const back = () => {
@@ -207,7 +213,7 @@ export default function QuizFunnel() {
             )}
 
             {typeof step === 'number' && (
-              <section className='flex flex-1 flex-col py-6'>
+              <section className='flex flex-1 flex-col justify-center py-6'>
                 <h1 ref={headingRef} tabIndex={-1} className='text-2xl font-bold leading-tight tracking-tight text-balance outline-none'>
                   {QUESTIONS[step].prompt}
                 </h1>
@@ -235,12 +241,24 @@ export default function QuizFunnel() {
                     );
                   })}
                 </div>
-                <BackButton onClick={back} />
+                <div className='mt-6 flex items-center justify-between gap-3'>
+                  <BackButton onClick={back} />
+                  {answers[QUESTIONS[step].id] && (
+                    <button
+                      type='button'
+                      onClick={() => next(step)}
+                      className='inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 active:bg-emerald-700'
+                    >
+                      Next
+                      <ArrowRight className='h-4 w-4' aria-hidden />
+                    </button>
+                  )}
+                </div>
               </section>
             )}
 
             {step === 'gate' && (
-              <section className='flex flex-1 flex-col py-6'>
+              <section className='flex flex-1 flex-col justify-center py-6'>
                 <h1 ref={headingRef} tabIndex={-1} className='text-2xl font-bold leading-tight tracking-tight outline-none'>
                   Your result is ready.
                 </h1>
@@ -321,13 +339,14 @@ export default function QuizFunnel() {
                 </form>
 
                 <p className='mt-4 text-xs leading-relaxed text-white/50'>
-                  We&rsquo;ll show your result on the next screen and email it to you once, whether or not you tick the box. {businessName}
-                  {sender.mailingAddress ? `, ${sender.mailingAddress}` : ''} · {sender.replyTo} ·{' '}
+                  We&rsquo;ll show your result on the next screen and email it to you once, whether or not you tick the box. {sender.replyTo} ·{' '}
                   <Link href='/privacy' target='_blank' className='underline underline-offset-2 hover:text-white/80'>
                     Privacy
                   </Link>
                 </p>
-                <BackButton onClick={back} />
+                <div className='mt-6'>
+                  <BackButton onClick={back} />
+                </div>
               </section>
             )}
           </motion.div>
@@ -342,7 +361,7 @@ function BackButton({ onClick }: { onClick: () => void }) {
     <button
       type='button'
       onClick={onClick}
-      className='mt-6 inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-start rounded-lg pr-3 text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300'
+      className='inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg pr-3 text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300'
     >
       <ArrowLeft className='h-4 w-4' aria-hidden />
       Back
