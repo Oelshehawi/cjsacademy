@@ -52,12 +52,12 @@ export default function PrivacyPage() {
           {reviewLive && (
             <section>
               <h2>The {ONLINE_REVIEW.name}</h2>
-              <p>When you buy an {ONLINE_REVIEW.name}, you pay on Square&rsquo;s checkout page. Square handles your card details; we never see them. Square sends you back to our upload page with its order reference.</p>
+              <p>When you buy an {ONLINE_REVIEW.name}, you pay on {ONLINE_REVIEW.paymentProvider}&rsquo;s checkout page. {ONLINE_REVIEW.paymentProvider} handles your card details; we never see them. {ONLINE_REVIEW.paymentProvider} sends you back to our upload page with its order reference.</p>
               <p>On the upload page we collect:</p>
               <ul>
                 <li>your name and email address, which hand you swing with, your swing quiz result and what you&rsquo;d like to fix;</li>
                 <li>the two video clips of your swing you upload;</li>
-                <li>the order reference Square adds to the page address, so we can match your upload to your payment.</li>
+                <li>the payment reference {ONLINE_REVIEW.paymentProvider} adds to the page address, so we can match your upload to your payment.</li>
               </ul>
               <p>
                 We use these only to make your review: a coach watches your clips and emails you a video. We email you once to confirm we have your clips; that email is part of what you bought, so it is sent whatever you chose about our other emails.
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
               {reviewLive && (
                 <>
                   <li>
-                    <strong>Square</strong>, which takes payment for the {ONLINE_REVIEW.name}.
+                    <strong>{ONLINE_REVIEW.paymentProvider}</strong>, which takes payment for the {ONLINE_REVIEW.name}.
                   </li>
                   <li>
                     <strong>Vercel</strong>, which hosts this website and stores the swing clips you upload.

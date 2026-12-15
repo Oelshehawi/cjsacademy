@@ -10,7 +10,7 @@ import type { ReviewPrefill } from '../../online-review/config';
 import { money } from '../offer';
 
 // For golfers outside Metro Vancouver once the Online Swing Review is on sale (it replaces the
-// waitlist). Buy remembers their quiz details so the upload page after Square is filled in.
+// waitlist). Buy remembers their quiz details so the upload page after paying is filled in.
 export default function OnlineReviewSection({ prefill }: { prefill: ReviewPrefill }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -55,7 +55,7 @@ export default function OnlineReviewSection({ prefill }: { prefill: ReviewPrefil
         </BuyButton>
       </div>
       <p className='mt-3 text-center text-sm text-white/60'>
-        Secure checkout with Square, then you upload your clips.{' '}
+        Secure checkout with {ONLINE_REVIEW.paymentProvider}, then you upload your clips.{' '}
         <Link href='/online-review' className='underline underline-offset-2 hover:text-white/80'>
           How to film them
         </Link>

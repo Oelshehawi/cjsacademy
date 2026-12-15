@@ -4,10 +4,14 @@ import { QUIZ_CONFIG } from '../quiz/config';
 //
 // LAUNCH SWITCH: `paymentUrl`. While it is empty, the sales page and the upload page are 404s,
 // the home and programs cards are hidden, and golfers outside Metro Vancouver keep the quiz's
-// waitlist. Paste the Square payment link here to turn it all on.
+// waitlist. Paste the payment link here (and set `paymentProvider`) to turn it all on.
 //
-// The Square link's "Redirect after checkout" must be
-// https://www.cjsgolfacademy.ca/online-review/upload (Square adds its order ids to it).
+// The payment link must send the buyer back to the upload page after paying:
+// - Stripe Payment Link → After payment → "Don't show confirmation page" → redirect to
+//   https://www.cjsgolfacademy.ca/online-review/upload?session_id={CHECKOUT_SESSION_ID}
+// - Square payment link → "Redirect to a website after checkout" →
+//   https://www.cjsgolfacademy.ca/online-review/upload
+// Whatever ids the provider adds to that address go to the coaches with the upload.
 export const ONLINE_REVIEW = {
   // Must match the offer name in Ledge (Settings → What counts as a lead).
   name: 'Online Swing Review',
@@ -17,6 +21,8 @@ export const ONLINE_REVIEW = {
   // Roughly how long the coach's voice-over video is.
   videoMinutes: 5,
   paymentUrl: '' as string,
+  // Named on the page ("Secure checkout with Stripe"), in the privacy page and the coaches' email.
+  paymentProvider: 'Stripe' as 'Stripe' | 'Square',
 
   includes: [
     'A video of your swing with a coach talking you through it, about 5 minutes',
@@ -31,7 +37,7 @@ export const ONLINE_REVIEW = {
     maxMegabytes: 150,
     // Deleted automatically this many days after upload (Vercel Blob `ttlDays`). The privacy
     // page says the same.
-    keepDays: 90,
+    keepDays: 30,
   },
 } as const;
 
@@ -57,7 +63,7 @@ export const CLIP_TYPES: Record<string, string> = {
 };
 
 // The quiz result's prefill, saved in the browser when someone presses Buy on their result
-// page, so the upload page (where Square sends them back) can fill in their details.
+// page, so the upload page (where the payment page sends them back) can fill in their details.
 export const PREFILL_KEY = 'cjs_online_review_prefill';
 export type ReviewPrefill = { firstName: string; email: string; fault: string; token: string };
 

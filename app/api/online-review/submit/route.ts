@@ -157,7 +157,7 @@ export async function POST(request: Request) {
           { label: 'Handedness', value: handedness === 'left' ? 'Left' : 'Right' },
           { label: 'Quiz result', value: quizResult },
           ...(wantsToFix ? [{ label: 'Wants to fix', value: wantsToFix }] : []),
-          ...(squareIds.length ? [{ label: 'Square', value: squareIds.join(', ') }] : []),
+          ...(squareIds.length ? [{ label: `${ONLINE_REVIEW.paymentProvider} ids`, value: squareIds.join(', ') }] : []),
         ],
         firstTouch: touches.firstTouch,
         lastTouch: touches.lastTouch,

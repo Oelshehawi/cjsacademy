@@ -14,8 +14,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Where Square sends the golfer after paying. Works with no query string. Square's ids
-// (orderId, transactionId…) are kept and sent to the coaches; a signed quiz link (?t=) fills
+// Where the payment page sends the golfer after paying. Works with no query string. The
+// provider's ids (Stripe's session_id, Square's orderId…) are kept and sent to the coaches;
+// a signed quiz link (?t=) fills
 // in their details, and so does the quiz result they pressed Buy on (saved in the browser).
 const IGNORED = /^(t|utm_.*|gclid|gbraid|wbraid|fbclid|ledge_test)$/;
 

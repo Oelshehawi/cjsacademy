@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 // DRAFT COPY: Josh and Christine should read the filming steps and change anything they'd
 // say differently.
 const STEPS = [
-  { title: `Pay ${money(ONLINE_REVIEW.price)}`, text: 'Secure checkout with Square. One payment, nothing recurring.' },
-  { title: 'Upload two clips', text: 'Square brings you straight back here to upload a face-on and a down-the-line clip of your swing.' },
+  { title: `Pay ${money(ONLINE_REVIEW.price)}`, text: `Secure checkout with ${ONLINE_REVIEW.paymentProvider}. One payment, nothing recurring.` },
+  { title: 'Upload two clips', text: 'You come straight back here to upload a face-on and a down-the-line clip of your swing.' },
   { title: 'Get your video', text: `Within ${ONLINE_REVIEW.turnaroundHours} hours a coach emails you a video review: the two things to fix first and a drill for each.` },
 ];
 
@@ -167,7 +167,7 @@ function PriceAndBuy({ price }: { price: string }) {
       <div className='mt-4'>
         <BuyButton source='online_review_page'>Get my swing review</BuyButton>
       </div>
-      <p className='mt-3 text-center text-sm text-white/60'>Secure checkout with Square. You&rsquo;ll upload your clips straight after.</p>
+      <p className='mt-3 text-center text-sm text-white/60'>Secure checkout with {ONLINE_REVIEW.paymentProvider}. You&rsquo;ll upload your clips straight after.</p>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { ONLINE_REVIEW, onlineReviewLive } from '../online-review/config';
 import { money } from '../quiz/offer';
 
 // The card on the home and programs pages that leads to /online-review. Hidden until the
-// Square payment link is set.
+// payment link is set.
 export default function OnlineReviewCard() {
   if (!onlineReviewLive()) return null;
   return (

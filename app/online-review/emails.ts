@@ -17,7 +17,8 @@ export type ReviewRequest = {
   fromQuiz: boolean;
   wantsToFix: string;
   clips: { label: string; url: string; megabytes: number }[];
-  // Whatever Square added to the redirect (orderId, transactionId…), as "orderId ABC123".
+  // Whatever the payment provider added to the redirect (Stripe's session_id, Square's
+  // orderId…), as "session_id cs_live_…".
   squareIds: string[];
   submittedAt: number;
 };
@@ -63,8 +64,8 @@ export function coachEmail(request: ReviewRequest): { subject: string; html: str
     `What they want to fix:\n${request.wantsToFix || '(nothing written)'}`,
     ...request.clips.map((clip) => ({ link: clip.url, label: `${clip.label} clip (${clip.megabytes} MB)` })),
     request.squareIds.length
-      ? `Square ids: ${request.squareIds.join(', ')}. Check the payment is in Square before you start.`
-      : `Square sent no order id with this upload, so find the ${money(ONLINE_REVIEW.price)} payment in Square by name or email before you start.`,
+      ? `${ONLINE_REVIEW.paymentProvider} ids: ${request.squareIds.join(', ')}. Check the payment is in ${ONLINE_REVIEW.paymentProvider} before you start.`
+      : `${ONLINE_REVIEW.paymentProvider} sent no payment id with this upload, so find the ${money(ONLINE_REVIEW.price)} payment in ${ONLINE_REVIEW.paymentProvider} by name or email before you start.`,
     `The clips are deleted automatically ${ONLINE_REVIEW.clips.keepDays} days after upload. Download them if you need them longer.`,
   ];
   const { html, text } = render(body, []);

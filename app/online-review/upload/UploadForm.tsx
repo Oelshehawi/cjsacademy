@@ -121,7 +121,7 @@ export default function UploadForm({ prefill: serverPrefill, square }: { prefill
     const clips = Object.fromEntries(CLIP_ANGLES.map((angle, index) => [angle, (results[index] as PromiseFulfilledResult<string>).value]));
 
     setPhase('sending');
-    // Ledge gets the page without its query string (Square's ids and any quiz link), except
+    // Ledge gets the page without its query string (payment ids and any quiz link), except
     // the test flag.
     const page = new URL(window.location.href);
     const test = page.searchParams.get('ledge_test');
