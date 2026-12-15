@@ -124,8 +124,9 @@ export function Navbar() {
     window.location.href = '/#pricing';
   };
 
-  // The quiz funnel and the unsubscribe page have no site navigation: one page, one action.
-  if (pathname.startsWith('/quiz') || pathname.startsWith('/unsubscribe')) return null;
+  // The quiz funnel, the online review upload and the unsubscribe page have no site
+  // navigation: one page, one action.
+  if (pathname.startsWith('/quiz') || pathname.startsWith('/online-review/upload') || pathname.startsWith('/unsubscribe')) return null;
 
   return (
     <>

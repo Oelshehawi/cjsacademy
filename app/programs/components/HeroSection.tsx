@@ -139,7 +139,7 @@ export function HeroSection() {
               href="/quiz"
               className="w-full bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center"
             >
-              Take the 2-minute swing quiz
+              Take the 60-second swing quiz
             </Link>
           </motion.div>
           <motion.button

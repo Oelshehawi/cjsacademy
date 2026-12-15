@@ -33,7 +33,7 @@ export const QUIZ_CONFIG = {
     signature: 'Josh & Christine',
     // Required by Canada's anti-spam law in every email. While this is empty the result
     // email is NOT sent (the reason is logged).
-    mailingAddress: 'CJS Golf Academy, c/o Savage Creek Golf Course, 7388 No. 6 Road, Richmond, BC V6W 1E1' as string,
+    mailingAddress: 'c/o Savage Creek Golf Course, 7388 No. 6 Road, Richmond, BC V6W 1E1' as string,
   },
 
   businessName: 'CJS Golf Academy',

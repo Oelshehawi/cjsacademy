@@ -2,6 +2,7 @@ import { VideoHero } from './components/VideoHero/VideoHero';
 import BioSection from './components/BioSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import PricingSection from './components/PricingSection';
+import OnlineReviewCard from './components/OnlineReviewCard';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <BioSection />
       <TestimonialsSection />
       <PricingSection />
+      <OnlineReviewCard />
     </main>
   );
 }

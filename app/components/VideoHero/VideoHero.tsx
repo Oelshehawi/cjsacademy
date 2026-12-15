@@ -132,7 +132,7 @@ export function VideoHero() {
                   href='/quiz'
                   className='inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-base font-semibold text-white shadow-md transition-colors duration-300 hover:bg-emerald-600 sm:px-8 sm:py-4 sm:text-lg'
                 >
-                  Take the 2-minute swing quiz
+                  Take the 60-second swing quiz
                 </Link>
               </motion.div>
 

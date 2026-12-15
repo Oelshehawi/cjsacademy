@@ -18,9 +18,13 @@ type AnalyticsEvent =
   | { name: 'quiz_complete'; params: { funnel: Funnel } }
   // An email was captured. `local` = Metro Vancouver; `consent` = ticked the email box.
   | { name: 'signup'; params: { funnel: Funnel; local: boolean; consent: boolean } }
-  | { name: 'offer_view'; params: { funnel: Funnel; offer: 'first_lesson' | 'first_lesson_regular_price' | 'online_waitlist' } }
+  | { name: 'offer_view'; params: { funnel: Funnel; offer: 'first_lesson' | 'first_lesson_regular_price' | 'online_waitlist' | 'online_review' } }
   | { name: 'video_play'; params: { video: 'first_lesson' | 'drill' } }
-  | { name: 'waitlist_join'; params: { funnel: Funnel } };
+  | { name: 'waitlist_join'; params: { funnel: Funnel } }
+  // Online Swing Review: Buy opened the Square payment link (mark it a key event in GA4), and
+  // the clips were sent after paying.
+  | { name: 'buy_click'; params: { offer: 'online_review'; source: 'online_review_page' | 'quiz_result' | 'home' | 'programs' } }
+  | { name: 'review_submitted'; params: { offer: 'online_review'; from_quiz: boolean } };
 
 declare global {
   interface Window {

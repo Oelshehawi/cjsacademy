@@ -99,6 +99,8 @@ export async function saveContact(input: {
   }
 }
 
+// 'ok' when Resend accepted it. Callers that can't lose the email (the online review's
+// email to the coaches) check it; the rest ignore it.
 export async function sendEmail(input: {
   from: string;
   to: string;
@@ -109,9 +111,9 @@ export async function sendEmail(input: {
   headers: Record<string, string>;
   tag: string;
   idempotencyKey: string;
-}): Promise<void> {
+}): Promise<Saved> {
   const resend = client();
-  if (!resend) return;
+  if (!resend) return 'failed';
   try {
     const { error } = await resend.emails.send(
       {
@@ -127,8 +129,10 @@ export async function sendEmail(input: {
       { idempotencyKey: input.idempotencyKey, signal: AbortSignal.timeout(8000) },
     );
     if (error) console.error(`Resend email not sent: ${error.name}`);
+    return error ? 'failed' : 'ok';
   } catch (error) {
     console.error(`Resend email not sent: ${describe(error)}`);
+    return 'failed';
   }
 }
 

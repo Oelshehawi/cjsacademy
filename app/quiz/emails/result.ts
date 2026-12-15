@@ -1,6 +1,7 @@
 // The result email: the one email this build sends, straight after sign-up. Plain and short,
 // one link. Edit the wording here. Every email names the sender, gives the mailing address
 // and has an unsubscribe link (Canada's anti-spam law).
+import { ONLINE_REVIEW, onlineReviewLive } from '../../online-review/config';
 import { QUIZ_CONFIG } from '../config';
 import { FAULTS } from '../drills';
 import { money } from '../offer';
@@ -9,7 +10,8 @@ import type { Fault } from '../rules';
 export type ResultEmailInput = {
   firstName: string;
   fault: Fault;
-  // Metro Vancouver: gets the first-lesson offer. Otherwise the waitlist line.
+  // Metro Vancouver: gets the first-lesson offer. Otherwise the online review (or, before it
+  // is on sale, the waitlist line).
   local: boolean;
   locationLabel: string;
   // "Thursday, December 10", and whether that day has already passed (a retake).
@@ -45,6 +47,10 @@ export function resultEmail(input: ResultEmailInput): { subject: string; html: s
     );
   } else if (input.local) {
     body.push(`A first lesson with us is ${offer.minutes} minutes for ${money(offer.regularPrice)}. The Book button is on the same page.`);
+  } else if (onlineReviewLive()) {
+    body.push(
+      `Our lessons are in Metro Vancouver, so for golfers further away we do an ${ONLINE_REVIEW.name}: you send two clips of your swing, and within ${ONLINE_REVIEW.turnaroundHours} hours a coach sends back a video with the two things to fix first and a drill for each. It's ${money(ONLINE_REVIEW.price)}, and the button is on the same page.`,
+    );
   } else {
     body.push(
       `We're planning an online swing review for golfers outside Metro Vancouver. If you'd like to hear when it opens, tap "Join the waitlist" on the same page.`,

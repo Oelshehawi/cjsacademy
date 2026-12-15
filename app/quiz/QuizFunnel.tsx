@@ -164,7 +164,7 @@ export default function QuizFunnel() {
               <section className='flex flex-1 flex-col justify-center py-4'>
                 <p className='text-sm font-semibold uppercase tracking-wider text-emerald-400'>Free swing quiz</p>
                 <h1 className='mt-2.5 text-[1.75rem] font-bold leading-[1.15] tracking-tight text-balance min-[390px]:text-[2rem]'>
-                  What&rsquo;s costing you the most strokes? Find out in 2 minutes.
+                  What&rsquo;s costing you the most strokes? Find out in 60 seconds.
                 </h1>
                 <ul className='mt-5 space-y-2.5'>
                   {BULLETS.map((bullet) => (

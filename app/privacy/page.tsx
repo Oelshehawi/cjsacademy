@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ONLINE_REVIEW, onlineReviewLive } from '../online-review/config';
 import { QUIZ_CONFIG } from '../quiz/config';
 
 export const metadata: Metadata = {
@@ -12,12 +13,13 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const { businessName, email } = QUIZ_CONFIG;
   const contact = email.replyTo;
+  const reviewLive = onlineReviewLive();
 
   return (
     <main className='min-h-screen bg-gray-950 text-white'>
       <div className='mx-auto w-full max-w-2xl px-5 pb-20 pt-32'>
         <h1 className='text-3xl font-bold tracking-tight'>Privacy</h1>
-        <p className='mt-3 text-white/60'>Last updated December 3, 2026</p>
+        <p className='mt-3 text-white/60'>Last updated {reviewLive ? 'December 15, 2026' : 'December 3, 2026'}</p>
 
         <div className='mt-8 space-y-8 leading-relaxed text-white/85 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5'>
           <section>
@@ -47,6 +49,26 @@ export default function PrivacyPage() {
             <p>The link to your result contains your name, email and answers in encrypted form, so that the page can show your result without an account. Anyone you forward that email to can open your result.</p>
           </section>
 
+          {reviewLive && (
+            <section>
+              <h2>The {ONLINE_REVIEW.name}</h2>
+              <p>When you buy an {ONLINE_REVIEW.name}, you pay on Square&rsquo;s checkout page. Square handles your card details; we never see them. Square sends you back to our upload page with its order reference.</p>
+              <p>On the upload page we collect:</p>
+              <ul>
+                <li>your name and email address, which hand you swing with, your swing quiz result and what you&rsquo;d like to fix;</li>
+                <li>the two video clips of your swing you upload;</li>
+                <li>the order reference Square adds to the page address, so we can match your upload to your payment.</li>
+              </ul>
+              <p>
+                We use these only to make your review: a coach watches your clips and emails you a video. We email you once to confirm we have your clips; that email is part of what you bought, so it is sent whatever you chose about our other emails.
+              </p>
+              <p>
+                Your clips are stored with Vercel, our website host, at unlisted links that can&rsquo;t be guessed or searched for; anyone who has a link can open it. They are deleted automatically {ONLINE_REVIEW.clips.keepDays} days after upload. To have them
+                deleted sooner, write to us.
+              </p>
+            </section>
+          )}
+
           <section>
             <h2>Booking a lesson</h2>
             <p>
@@ -69,15 +91,25 @@ export default function PrivacyPage() {
             <h2>Who we share it with</h2>
             <ul>
               <li>
-                <strong>Resend</strong>, the email service we use to store our contact list and send emails. It holds your name, email, quiz answers, result, consent choice and how you first reached the site.
+                <strong>Resend</strong>, the email service we use to store our contact list and send emails. It holds your name, email, quiz answers, result, consent choice and how you first reached the site, and keeps a copy of the emails we send.
               </li>
               <li>
-                <strong>Our marketing agency.</strong> Submissions of the site&rsquo;s forms, including the swing quiz (and how the visitor reached the site, such as the referring page and campaign tags), are shared with the business&rsquo;s marketing
+                <strong>Our marketing agency.</strong> Submissions of the site&rsquo;s forms, including the swing quiz{reviewLive ? ` and the ${ONLINE_REVIEW.name} upload (the details, not the clips)` : ''} (and how the visitor reached the site, such as the referring page and campaign tags), are shared with the business&rsquo;s marketing
                 agency to track and follow up enquiries. Which offers visitors choose to book is shared with the agency to measure which marketing brings bookings. The agency clears names, emails and answers from its records after 24 months.
               </li>
               <li>
                 <strong>Google</strong>, for Google Analytics and the booking pages.
               </li>
+              {reviewLive && (
+                <>
+                  <li>
+                    <strong>Square</strong>, which takes payment for the {ONLINE_REVIEW.name}.
+                  </li>
+                  <li>
+                    <strong>Vercel</strong>, which hosts this website and stores the swing clips you upload.
+                  </li>
+                </>
+              )}
             </ul>
             <p>We don&rsquo;t sell your information. Some of these services store data outside Canada.</p>
           </section>

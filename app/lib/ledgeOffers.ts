@@ -1,6 +1,8 @@
 // The offers Ledge counts booking clicks for, with their list prices (CAD). Names and prices
 // must match Ledge → CJS → Leads → What counts as a lead. The server takes the price from
 // here, never from the browser.
+import { ONLINE_REVIEW } from '../online-review/config';
+
 export const OTHER_BOOKING = 'Other booking';
 
 export const LEDGE_OFFERS: Record<string, number | null> = {
@@ -11,6 +13,7 @@ export const LEDGE_OFFERS: Record<string, number | null> = {
   'Game Essentials Lesson (Semi-private)': 90,
   'Total Game Tune-Up (Semi-private)': 425,
   'Complete Player Development Program (Semi-private)': 800,
+  [ONLINE_REVIEW.name]: ONLINE_REVIEW.price,
   [OTHER_BOOKING]: null,
 };
 
