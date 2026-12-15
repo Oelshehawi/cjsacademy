@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 // The launch switch for the swing quiz. While false, /quiz works for anyone with the link
 // (so it can be tested on the live site) but the bio links still go to the home page.
 // Set to true and deploy when the quiz is ready for traffic.
-const QUIZ_LIVE = false;
+const QUIZ_LIVE = true;
 
 const nextConfig: NextConfig = {
   /* config options here */

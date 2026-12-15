@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { ScrollingServices } from './ScrollingServices';
 import { useHeroAnimation } from '../HeroAnimationContext';
@@ -116,10 +117,24 @@ export function VideoHero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className='mb-12 text-center text-xl text-white/90 md:text-2xl'
+                className='mb-8 text-center text-xl text-white/90 md:text-2xl'
               >
                 Professional golf instruction for all skill levels
               </motion.p>
+
+              {/* Swing quiz */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.45 }}
+              >
+                <Link
+                  href='/quiz'
+                  className='inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-base font-semibold text-white shadow-md transition-colors duration-300 hover:bg-emerald-600 sm:px-8 sm:py-4 sm:text-lg'
+                >
+                  Take the 2-minute swing quiz
+                </Link>
+              </motion.div>
 
               {/* Animated Line */}
               <motion.div
