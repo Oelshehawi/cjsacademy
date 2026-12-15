@@ -262,7 +262,7 @@ export default function QuizFunnel() {
                 <h1 ref={headingRef} tabIndex={-1} className='text-2xl font-bold leading-tight tracking-tight outline-none'>
                   Your result is ready.
                 </h1>
-                <p className='mt-1.5 text-lg text-white/80'>Where should we send it?</p>
+                <p className='mt-1.5 text-lg text-white/80'>Enter your email to see it. We&rsquo;ll send you a copy too.</p>
 
                 <form onSubmit={submit} className='mt-5 space-y-3.5'>
                   <div>
@@ -334,12 +334,12 @@ export default function QuizFunnel() {
                     disabled={sending}
                     className='w-full cursor-pointer rounded-xl bg-emerald-500 px-6 py-4 text-lg font-semibold text-white shadow-lg shadow-emerald-900/40 transition-colors hover:bg-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 active:bg-emerald-700 disabled:cursor-wait disabled:opacity-70'
                   >
-                    {sending ? 'Sending…' : 'Send me my result'}
+                    {sending ? 'Getting your result…' : 'Show my result'}
                   </button>
                 </form>
 
                 <p className='mt-4 text-xs leading-relaxed text-white/50'>
-                  We&rsquo;ll show your result on the next screen and email it to you once, whether or not you tick the box. {sender.replyTo} ·{' '}
+                  Your result opens on the next screen. We email you a copy once, whether or not you tick the box. {sender.replyTo} ·{' '}
                   <Link href='/privacy' target='_blank' className='underline underline-offset-2 hover:text-white/80'>
                     Privacy
                   </Link>
