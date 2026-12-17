@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ONLINE_REVIEW, onlineReviewLive } from '../online-review/config';
+import { ONLINE_REVIEW, onlineReviewLive, payAfterUpload } from '../online-review/config';
 import { QUIZ_CONFIG } from '../quiz/config';
 
 export const metadata: Metadata = {
@@ -52,12 +52,20 @@ export default function PrivacyPage() {
           {reviewLive && (
             <section>
               <h2>The {ONLINE_REVIEW.name}</h2>
-              <p>When you buy an {ONLINE_REVIEW.name}, you pay on {ONLINE_REVIEW.paymentProvider}&rsquo;s checkout page. {ONLINE_REVIEW.paymentProvider} handles your card details; we never see them. {ONLINE_REVIEW.paymentProvider} sends you back to our upload page with its order reference.</p>
+              {payAfterUpload() ? (
+                <p>
+                  When you order an {ONLINE_REVIEW.name}, you upload your clips first and then pay through {ONLINE_REVIEW.paymentProvider}, by its payment page or an invoice we email you. {ONLINE_REVIEW.paymentProvider} handles your card details; we never see them.
+                </p>
+              ) : (
+                <p>
+                  When you buy an {ONLINE_REVIEW.name}, you pay on {ONLINE_REVIEW.paymentProvider}&rsquo;s checkout page. {ONLINE_REVIEW.paymentProvider} handles your card details; we never see them. {ONLINE_REVIEW.paymentProvider} sends you back to our upload page with its order reference.
+                </p>
+              )}
               <p>On the upload page we collect:</p>
               <ul>
                 <li>your name and email address, which hand you swing with, your swing quiz result and what you&rsquo;d like to fix;</li>
                 <li>the two video clips of your swing you upload;</li>
-                <li>the payment reference {ONLINE_REVIEW.paymentProvider} adds to the page address, so we can match your upload to your payment.</li>
+                {!payAfterUpload() && <li>the payment reference {ONLINE_REVIEW.paymentProvider} adds to the page address, so we can match your upload to your payment.</li>}
               </ul>
               <p>
                 We use these only to make your review: a coach watches your clips and emails you a video. We email you once to confirm we have your clips; that email is part of what you bought, so it is sent whatever you chose about our other emails.

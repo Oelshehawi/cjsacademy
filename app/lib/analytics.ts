@@ -23,7 +23,7 @@ type AnalyticsEvent =
   | { name: 'waitlist_join'; params: { funnel: Funnel } }
   // Online Swing Review: Buy opened the payment link (mark it a key event in GA4), and
   // the clips were sent after paying.
-  | { name: 'buy_click'; params: { offer: 'online_review'; source: 'online_review_page' | 'quiz_result' | 'home' | 'programs' } }
+  | { name: 'buy_click'; params: { offer: 'online_review'; source: 'online_review_page' | 'quiz_result' | 'home' | 'programs' | 'upload_done' } }
   | { name: 'review_submitted'; params: { offer: 'online_review'; from_quiz: boolean } };
 
 declare global {
