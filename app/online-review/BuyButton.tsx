@@ -2,12 +2,12 @@
 
 import { trackEvent } from '../lib/analytics';
 import { sendBookingClick } from '../lib/ledgeBooking';
-import { ONLINE_REVIEW, PREFILL_KEY, buyHref } from './config';
+import { ONLINE_REVIEW, PREFILL_KEY } from './config';
 import type { ReviewPrefill } from './config';
 
-type Source = 'online_review_page' | 'quiz_result' | 'home' | 'programs' | 'upload_done';
+type Source = 'online_review_page' | 'quiz_result' | 'home' | 'programs';
 
-// Opens the payment link, or the upload page when payment comes after the upload.
+// Opens the payment link in the same tab (the payment page sends them back to the upload page).
 // Counts the click in GA4 (buy_click) and in Ledge (a booking click for the offer at its
 // price), and, from a quiz result, remembers who they are so the upload page is filled in.
 export default function BuyButton({ source, prefill, className, children }: { source: Source; prefill?: ReviewPrefill; className?: string; children: React.ReactNode }) {
@@ -25,7 +25,7 @@ export default function BuyButton({ source, prefill, className, children }: { so
 
   return (
     <a
-      href={source === 'upload_done' ? ONLINE_REVIEW.paymentUrl : buyHref()}
+      href={ONLINE_REVIEW.paymentUrl}
       onClick={onClick}
       className={
         className ??

@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 import { head } from '@vercel/blob';
 import { after } from 'next/server';
-import { CLIP_ANGLES, CLIP_LABELS, ONLINE_REVIEW, onlineReviewLive, payAfterUpload } from '../../../online-review/config';
+import { CLIP_ANGLES, CLIP_LABELS, ONLINE_REVIEW, onlineReviewLive } from '../../../online-review/config';
 import type { ClipAngle } from '../../../online-review/config';
 import { coachEmail, confirmationEmail } from '../../../online-review/emails';
 import type { ReviewRequest } from '../../../online-review/emails';
@@ -158,7 +158,6 @@ export async function POST(request: Request) {
         fields: [
           { label: 'Offer', value: ONLINE_REVIEW.name },
           { label: 'Price', value: `$${ONLINE_REVIEW.price} ${ONLINE_REVIEW.currency}` },
-          { label: 'Payment', value: payAfterUpload() ? `Not yet: pays after upload (${ONLINE_REVIEW.paymentProvider})` : `Paid first (${ONLINE_REVIEW.paymentProvider})` },
           { label: 'Name', value: name },
           { label: 'Email', value: email },
           { label: 'Handedness', value: handedness === 'left' ? 'Left' : 'Right' },

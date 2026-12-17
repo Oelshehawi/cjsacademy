@@ -6,7 +6,7 @@
 //   unsubscribe link and is sent whatever they chose about marketing email.
 import { QUIZ_CONFIG } from '../quiz/config';
 import { money } from '../quiz/offer';
-import { ONLINE_REVIEW, dueLabel, payAfterUpload } from './config';
+import { ONLINE_REVIEW, dueLabel } from './config';
 
 export type ReviewRequest = {
   name: string;
@@ -51,11 +51,10 @@ ${footer.length ? `<hr style="border:none;border-top:1px solid #e5e7eb;margin:24
 }
 
 export function coachEmail(request: ReviewRequest): { subject: string; html: string; text: string } {
-  const price = money(ONLINE_REVIEW.price);
-  const provider = ONLINE_REVIEW.paymentProvider;
-  const payAfter = payAfterUpload();
   const due = dueLabel(request.submittedAt);
-  const details: Block[] = [
+  const body: Block[] = [
+    `New ${ONLINE_REVIEW.name} (${money(ONLINE_REVIEW.price)}). Reply to this email with the review video link (one anyone can open, such as an unlisted YouTube or Google Drive link): the reply goes straight to ${request.name}.`,
+    `Due: ${due}`,
     [
       `Name: ${request.name}`,
       `Email: ${request.email}`,
@@ -64,27 +63,10 @@ export function coachEmail(request: ReviewRequest): { subject: string; html: str
     ].join('\n'),
     `What they want to fix:\n${request.wantsToFix || '(nothing written)'}`,
     ...request.clips.map((clip) => ({ link: clip.url, label: `${clip.label} clip (${clip.megabytes} MB)` })),
-  ];
-  const reply = `When it's done, reply to this email with the review video link (one anyone can open, such as an unlisted YouTube or Google Drive link): the reply goes straight to ${request.name}.`;
-  const keep = `The clips are deleted automatically ${ONLINE_REVIEW.clips.keepDays} days after upload. Download them if you need them longer.`;
-
-  if (payAfter) {
-    const pay = ONLINE_REVIEW.paymentUrl
-      ? `NOT PAID YET. They were sent the ${provider} payment link. Start once the ${price} payment from ${request.name} (${request.email}) shows in ${provider}; if nothing arrives within a day, send a reminder or a ${provider} invoice.`
-      : `NOT PAID YET. Send ${request.name} a ${price} ${provider} invoice to ${request.email} ${ONLINE_REVIEW.invoiceWithin} (they've been told to expect it). Start once it's paid.`;
-    const body: Block[] = [pay, `Due: ${ONLINE_REVIEW.turnaroundHours} hours after they pay.`, ...details, reply, keep];
-    const { html, text } = render(body, []);
-    return { subject: `${ONLINE_REVIEW.name}: ${request.name} (${request.quizResult}), awaiting payment`, html, text };
-  }
-
-  const body: Block[] = [
-    `New ${ONLINE_REVIEW.name} (${price}). ${reply}`,
-    `Due: ${due}`,
-    ...details,
     request.squareIds.length
-      ? `${provider} ids: ${request.squareIds.join(', ')}. Check the payment is in ${provider} before you start.`
-      : `${provider} sent no payment id with this upload, so find the ${price} payment in ${provider} by name or email before you start.`,
-    keep,
+      ? `${ONLINE_REVIEW.paymentProvider} ids: ${request.squareIds.join(', ')}. Check the payment is in ${ONLINE_REVIEW.paymentProvider} before you start.`
+      : `${ONLINE_REVIEW.paymentProvider} sent no payment id with this upload, so find the ${money(ONLINE_REVIEW.price)} payment in ${ONLINE_REVIEW.paymentProvider} by name or email before you start.`,
+    `The clips are deleted automatically ${ONLINE_REVIEW.clips.keepDays} days after upload. Download them if you need them longer.`,
   ];
   const { html, text } = render(body, []);
   return { subject: `${ONLINE_REVIEW.name}: ${request.name} (${request.quizResult}), due ${due}`, html, text };
@@ -93,29 +75,14 @@ export function coachEmail(request: ReviewRequest): { subject: string; html: str
 export function confirmationEmail(request: ReviewRequest): { subject: string; html: string; text: string } {
   const { email, businessName } = QUIZ_CONFIG;
   const firstName = request.name.split(' ')[0];
-  const price = money(ONLINE_REVIEW.price);
-  const video = `a video of about ${ONLINE_REVIEW.videoMinutes} minutes: the two things to fix first, why they matter, and a drill for each`;
-  const body: Block[] = [`Hi ${firstName},`];
-  if (payAfterUpload() && ONLINE_REVIEW.paymentUrl) {
-    body.push(
-      `Thanks, we have your two clips. The last step is the ${price} payment:`,
-      { link: ONLINE_REVIEW.paymentUrl, label: `Pay ${price}` },
-      `Once it's paid, a coach will watch your swing and email you ${video}, within ${ONLINE_REVIEW.turnaroundHours} hours.`,
-    );
-  } else if (payAfterUpload()) {
-    body.push(
-      `Thanks, we have your two clips. The last step is the ${price} payment: we'll email you an invoice ${ONLINE_REVIEW.invoiceWithin}, and you can pay it by card with its "Pay now" button.`,
-      `Once it's paid, a coach will watch your swing and email you ${video}, within ${ONLINE_REVIEW.turnaroundHours} hours.`,
-    );
-  } else {
-    body.push(`Thanks, we have your two clips. A coach will watch your swing and email you ${video}, by ${dueLabel(request.submittedAt)} (Pacific time).`);
-  }
-  body.push(
+  const body: Block[] = [
+    `Hi ${firstName},`,
+    `Thanks, we have your two clips. A coach will watch your swing and email you a video of about ${ONLINE_REVIEW.videoMinutes} minutes by ${dueLabel(request.submittedAt)} (Pacific time): the two things to fix first, why they matter, and a drill for each.`,
     `It will come to this address from ${email.replyTo}. If there's anything else you'd like us to know, or a clip you'd like to swap, just reply to this email.`,
     `${email.signature}\n${businessName}`,
-  );
+  ];
   const footer = [
-    `You're getting this because you ${payAfterUpload() ? 'ordered' : 'bought'} an ${ONLINE_REVIEW.name} at cjsgolfacademy.ca and uploaded your clips. Your clips are deleted ${ONLINE_REVIEW.clips.keepDays} days after upload.`,
+    `You're getting this because you bought an ${ONLINE_REVIEW.name} at cjsgolfacademy.ca and uploaded your clips. Your clips are deleted ${ONLINE_REVIEW.clips.keepDays} days after upload.`,
     `${businessName}, ${email.mailingAddress}`,
   ];
   const { html, text } = render(body, footer);

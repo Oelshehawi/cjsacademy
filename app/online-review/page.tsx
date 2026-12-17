@@ -6,7 +6,7 @@ import { Camera, Check, Clock, Ruler, Smartphone, Video } from 'lucide-react';
 import { QUIZ_CONFIG } from '../quiz/config';
 import { money } from '../quiz/offer';
 import BuyButton from './BuyButton';
-import { ONLINE_REVIEW, checkoutNote, onlineReviewLive, payAfterUpload } from './config';
+import { ONLINE_REVIEW, onlineReviewLive } from './config';
 
 const title = `Online Swing Review, ${money(ONLINE_REVIEW.price)} | CJS Golf Academy`;
 const description = `Send two clips of your swing. Within ${ONLINE_REVIEW.turnaroundHours} hours a PGA of Canada coach sends back a video with the two things to fix first and a drill for each.`;
@@ -21,18 +21,11 @@ export const metadata: Metadata = {
 
 // DRAFT COPY: Josh and Christine should read the filming steps and change anything they'd
 // say differently.
-const STEPS = payAfterUpload()
-  ? [
-      { title: 'Upload two clips', text: 'A face-on and a down-the-line clip of your swing, plus a few details. It takes a couple of minutes.' },
-      { title: `Pay ${money(ONLINE_REVIEW.price)}`, text: `By card through ${ONLINE_REVIEW.paymentProvider}. One payment, nothing recurring.` },
-      { title: 'Get your video', text: `Within ${ONLINE_REVIEW.turnaroundHours} hours of payment a coach emails you a video review: the two things to fix first and a drill for each.` },
-    ]
-  : [
-      { title: `Pay ${money(ONLINE_REVIEW.price)}`, text: `Secure checkout with ${ONLINE_REVIEW.paymentProvider}. One payment, nothing recurring.` },
-      { title: 'Upload two clips', text: 'You come straight back here to upload a face-on and a down-the-line clip of your swing.' },
-      { title: 'Get your video', text: `Within ${ONLINE_REVIEW.turnaroundHours} hours a coach emails you a video review: the two things to fix first and a drill for each.` },
-    ];
-const AFTER = payAfterUpload() ? 'payment' : 'your upload';
+const STEPS = [
+  { title: `Pay ${money(ONLINE_REVIEW.price)}`, text: `Secure checkout with ${ONLINE_REVIEW.paymentProvider}. One payment, nothing recurring.` },
+  { title: 'Upload two clips', text: 'You come straight back here to upload a face-on and a down-the-line clip of your swing.' },
+  { title: 'Get your video', text: `Within ${ONLINE_REVIEW.turnaroundHours} hours a coach emails you a video review: the two things to fix first and a drill for each.` },
+];
 
 const FILMING = [
   { icon: Smartphone, text: 'Phone at about hand height, held still: a tripod, or propped on your bag.' },
@@ -64,7 +57,7 @@ export default function OnlineReviewPage() {
           <span className='inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400'>{ONLINE_REVIEW.name}</span>
           <h1 className='mt-5 text-4xl font-bold leading-tight tracking-tight text-balance md:text-5xl'>Your swing, reviewed by a PGA of Canada coach, wherever you play</h1>
           <p className='mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-300'>
-            Send us two short clips. Within {ONLINE_REVIEW.turnaroundHours} hours{payAfterUpload() ? ' of payment' : ''} you get a video of your own swing with a coach talking you through the two things to fix first, and a drill for each.
+            Send us two short clips. Within {ONLINE_REVIEW.turnaroundHours} hours you get a video of your own swing with a coach talking you through the two things to fix first, and a drill for each.
           </p>
           <PriceAndBuy price={price} />
         </section>
@@ -147,7 +140,7 @@ export default function OnlineReviewPage() {
           <h2 className='text-2xl font-bold tracking-tight'>Ready when you are</h2>
           <p className='mt-2 flex items-center justify-center gap-2 text-white/80'>
             <Clock className='h-4 w-4 text-emerald-400' aria-hidden />
-            Your video within {ONLINE_REVIEW.turnaroundHours} hours of {AFTER}
+            Your video within {ONLINE_REVIEW.turnaroundHours} hours of your upload
           </p>
           <PriceAndBuy price={price} />
         </section>
@@ -173,7 +166,7 @@ function PriceAndBuy({ price }: { price: string }) {
       <div className='mt-4'>
         <BuyButton source='online_review_page'>Get my swing review</BuyButton>
       </div>
-      <p className='mt-3 text-center text-sm text-white/60'>{checkoutNote()}</p>
+      <p className='mt-3 text-center text-sm text-white/60'>Secure checkout with {ONLINE_REVIEW.paymentProvider}. You&rsquo;ll upload your clips straight after.</p>
     </div>
   );
 }

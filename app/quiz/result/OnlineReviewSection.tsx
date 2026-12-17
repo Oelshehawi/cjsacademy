@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { trackEvent } from '../../lib/analytics';
 import BuyButton from '../../online-review/BuyButton';
-import { ONLINE_REVIEW, checkoutNote, payAfterUpload } from '../../online-review/config';
+import { ONLINE_REVIEW } from '../../online-review/config';
 import type { ReviewPrefill } from '../../online-review/config';
 import { money } from '../offer';
 
@@ -33,7 +33,7 @@ export default function OnlineReviewSection({ prefill }: { prefill: ReviewPrefil
     <section ref={ref} className='rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-5'>
       <p className='text-sm font-semibold uppercase tracking-wider text-emerald-400'>Not in Metro Vancouver? Work on it online</p>
       <h2 className='mt-2 text-2xl font-bold leading-tight tracking-tight'>{ONLINE_REVIEW.name}</h2>
-      <p className='mt-1 text-white/70'>Two clips of your swing, a coach&rsquo;s video back within {ONLINE_REVIEW.turnaroundHours} hours{payAfterUpload() ? ' of payment' : ''}</p>
+      <p className='mt-1 text-white/70'>Two clips of your swing, a coach&rsquo;s video back within {ONLINE_REVIEW.turnaroundHours} hours</p>
 
       <p className='mt-4 flex items-baseline gap-2'>
         <span className='text-4xl font-bold'>{money(ONLINE_REVIEW.price)}</span>
@@ -55,7 +55,7 @@ export default function OnlineReviewSection({ prefill }: { prefill: ReviewPrefil
         </BuyButton>
       </div>
       <p className='mt-3 text-center text-sm text-white/60'>
-        {checkoutNote()}{' '}
+        Secure checkout with {ONLINE_REVIEW.paymentProvider}, then you upload your clips.{' '}
         <Link href='/online-review' className='underline underline-offset-2 hover:text-white/80'>
           How to film them
         </Link>

@@ -7,9 +7,7 @@ import { trackEvent } from '../../lib/analytics';
 import { QUIZ_CONFIG } from '../../quiz/config';
 import { FAULTS } from '../../quiz/drills';
 import { FAULT_IDS } from '../../quiz/rules';
-import BuyButton from '../BuyButton';
-import { CLIP_ANGLES, CLIP_LABELS, CLIP_TYPES, ONLINE_REVIEW, PREFILL_KEY, dueLabel, payAfterUpload } from '../config';
-import { money } from '../../quiz/offer';
+import { CLIP_ANGLES, CLIP_LABELS, CLIP_TYPES, ONLINE_REVIEW, PREFILL_KEY, dueLabel } from '../config';
 import type { ClipAngle, ReviewPrefill } from '../config';
 
 // DRAFT COPY: the coaches should check the hints.
@@ -173,37 +171,6 @@ export default function UploadForm({ prefill: serverPrefill, square }: { prefill
     setPhase('done');
   };
 
-  if (phase === 'done' && payAfterUpload()) {
-    const price = money(ONLINE_REVIEW.price);
-    return (
-      <section className='flex flex-1 flex-col justify-center py-10'>
-        <span className='flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20'>
-          <Check className='h-8 w-8 text-emerald-300' aria-hidden />
-        </span>
-        <h1 ref={doneRef} tabIndex={-1} className='mt-5 text-[2rem] font-bold leading-[1.15] tracking-tight outline-none'>
-          Got it, {name.split(' ')[0]}. Your clips are in.
-        </h1>
-        {ONLINE_REVIEW.paymentUrl ? (
-          <>
-            <p className='mt-4 text-lg leading-relaxed text-white/85'>
-              Last step: pay {price} and a coach starts on your swing. Your video review comes to <strong className='font-semibold text-white'>{email}</strong> within {ONLINE_REVIEW.turnaroundHours} hours of payment.
-            </p>
-            <div className='mt-6'>
-              <BuyButton source='upload_done'>Pay {price}</BuyButton>
-            </div>
-            <p className='mt-3 text-center text-sm text-white/60'>By card through {ONLINE_REVIEW.paymentProvider}. The link is in your confirmation email too.</p>
-          </>
-        ) : (
-          <p className='mt-4 text-lg leading-relaxed text-white/85'>
-            Last step: we&rsquo;ll email a {price} invoice to <strong className='font-semibold text-white'>{email}</strong> {ONLINE_REVIEW.invoiceWithin}. Pay it by card with the &ldquo;Pay now&rdquo; button, and your video review comes within{' '}
-            {ONLINE_REVIEW.turnaroundHours} hours of payment.
-          </p>
-        )}
-        <p className='mt-4 leading-relaxed text-white/70'>We&rsquo;ve sent a confirmation to the same address. If it isn&rsquo;t there in a few minutes, check your spam folder. To add anything, just reply to it.</p>
-      </section>
-    );
-  }
-
   if (phase === 'done') {
     return (
       <section className='flex flex-1 flex-col justify-center py-10'>
@@ -230,12 +197,8 @@ export default function UploadForm({ prefill: serverPrefill, square }: { prefill
   return (
     <section className='flex flex-1 flex-col py-6'>
       <p className='text-sm font-semibold uppercase tracking-wider text-emerald-400'>{ONLINE_REVIEW.name}</p>
-      <h1 className='mt-2 text-[2rem] font-bold leading-[1.15] tracking-tight'>{payAfterUpload() ? 'Send us your swing.' : 'Thanks! Now send us your swing.'}</h1>
-      <p className='mt-2 text-lg text-white/80'>
-        {payAfterUpload()
-          ? `Two clips and a few details, then you pay ${money(ONLINE_REVIEW.price)}. Your video review comes back within ${ONLINE_REVIEW.turnaroundHours} hours of payment.`
-          : `Two clips and a few details. Your video review comes back within ${ONLINE_REVIEW.turnaroundHours} hours.`}
-      </p>
+      <h1 className='mt-2 text-[2rem] font-bold leading-[1.15] tracking-tight'>Thanks! Now send us your swing.</h1>
+      <p className='mt-2 text-lg text-white/80'>Two clips and a few details. Your video review comes back within {ONLINE_REVIEW.turnaroundHours} hours.</p>
 
       <form onSubmit={submit} className='mt-6 space-y-4'>
         <div>
