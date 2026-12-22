@@ -20,7 +20,7 @@ export const ONLINE_REVIEW = {
   turnaroundHours: 48,
   // Roughly how long the coach's voice-over video is.
   videoMinutes: 5,
-  paymentUrl: '' as string,
+  paymentUrl: 'https://buy.stripe.com/eVqeVe0hs0r22rQ2eB3wQ00' as string,
   // Named on the page ("Secure checkout with Stripe"), in the privacy page and the coaches' email.
   paymentProvider: 'Stripe' as 'Stripe' | 'Square',
 
